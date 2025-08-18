@@ -1,6 +1,6 @@
 import 'package:delgo/core/colors/app_colors.dart';
-import 'package:delgo/feature/auth/widgets/w_input_text.dart';
-import 'package:delgo/feature/auth/widgets/w_loading_button.dart';
+import 'package:delgo/features/auth/widgets/w_input_text.dart';
+import 'package:delgo/features/auth/widgets/w_loading_button.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/constants/constants.dart';

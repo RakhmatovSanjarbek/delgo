@@ -1,7 +1,7 @@
 import 'package:delgo/core/colors/app_colors.dart';
 import 'package:delgo/core/constants/constants.dart';
-import 'package:delgo/feature/auth/sign_up/pages/enter_user_info_page.dart';
-import 'package:delgo/feature/auth/widgets/w_loading_button.dart';
+import 'package:delgo/features/auth/sign_up/pages/enter_user_info_page.dart';
+import 'package:delgo/features/auth/widgets/w_loading_button.dart';
 import 'package:flutter/material.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
