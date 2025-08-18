@@ -1,4 +1,4 @@
-import 'package:delgo/feature/on_boarding/widgets/w_introduction.dart';
+import 'package:delgo/features/on_boarding/widgets/w_introduction.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lottie_screen_onboarding_flutter/circle_progress_bar.dart';

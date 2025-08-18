@@ -45,6 +45,12 @@ dependencies:
   #shimmer
   shimmer_animation: ^2.2.2
 
+  #mask
+  mask_text_input_formatter: ^2.9.0
+
+  #anim
+  flutter_staggered_animations: ^1.1.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
