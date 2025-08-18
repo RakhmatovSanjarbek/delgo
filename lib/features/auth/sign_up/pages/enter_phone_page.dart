@@ -3,6 +3,7 @@ import 'package:delgo/core/constants/constants.dart';
 import 'package:delgo/features/auth/sign_up/pages/enter_user_info_page.dart';
 import 'package:delgo/features/auth/widgets/w_loading_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 class EnterPhonePage extends StatefulWidget {
@@ -46,78 +47,102 @@ class _EnterPhonePageState extends State<EnterPhonePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.screenColor,
+      backgroundColor: AppColors.nearlyWhite,
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: 56.0),
-            Text(
-              "Telefon raqamingizni kiriting",
-              style: TextStyle(
-                color: AppColors.blackColor,
-                fontSize: 20.0,
-                fontFamily: Constants.exo,
-                fontWeight: FontWeight.bold,
+        child: AnimationLimiter(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: AnimationConfiguration.toStaggeredList(
+              duration: const Duration(milliseconds: 1000),
+              childAnimationBuilder: (widget) => SlideAnimation(
+                verticalOffset: 50.0,
+                child: FadeInAnimation(child: widget),
               ),
-            ),
-            SizedBox(height: 16.0),
-            Text(
-              "DELGO xizmatlaridan foydalanish uchun raqamingizni tasdiqlang",
-              style: TextStyle(
-                color: AppColors.blackColor,
-                fontSize: 16.0,
-                fontFamily: Constants.exo,
-              ),
-            ),
-            SizedBox(height: 16.0),
-            Container(
-              width: double.infinity,
-              height: 56.0,
-              padding: EdgeInsets.symmetric(horizontal: 16.0),
-              decoration: BoxDecoration(
-                color: AppColors.whiteColor,
-                borderRadius: BorderRadius.circular(16.0),
-              ),
-              child: Row(
-                children: [
-                  Text(
-                    "+998  |",
-                    style: TextStyle(
-                      color: AppColors.blackColor,
-                      fontSize: 16.0,
-                      fontWeight: FontWeight.bold,
-                      fontFamily: Constants.exo,
-                    ),
+              children: [
+                SizedBox(height: 56.0),
+                Text(
+                  "Telefon raqamingizni kiriting",
+                  style: TextStyle(
+                    color: AppColors.softBlack,
+                    fontSize: 20.0,
+                    fontFamily: Constants.exo,
+                    fontWeight: FontWeight.bold,
                   ),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: TextField(
-                      controller: controller,
-                      keyboardType: TextInputType.phone,
-                      inputFormatters: [_mask],
-                      decoration: InputDecoration(
-                        hintText: "Telefon raqam",
-                        border: InputBorder.none,
-                      ),
-                      style: TextStyle(
-                        color: AppColors.blackColor,
-                        fontSize: 16.0,
-                        fontFamily: Constants.exo,
-                      ),
-                    ),
+                ),
+                SizedBox(height: 16.0),
+                Text(
+                  "DELGO xizmatlaridan foydalanish uchun raqamingizni tasdiqlang",
+                  style: TextStyle(
+                    color: AppColors.coolGray,
+                    fontSize: 16.0,
+                    fontFamily: Constants.exo,
                   ),
-                ],
-              ),
+                ),
+                SizedBox(height: 16.0),
+                Container(
+                  width: double.infinity,
+                  height: 56.0,
+                  padding: EdgeInsets.symmetric(horizontal: 16.0),
+                  decoration: BoxDecoration(
+                    color: AppColors.whiteColor,
+                    borderRadius: BorderRadius.circular(16.0),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.05),
+                        blurRadius: 6,
+                        offset: Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Row(
+                    children: [
+                      Text(
+                        "+998  |",
+                        style: TextStyle(
+                          color: AppColors.blackColor,
+                          fontSize: 16.0,
+                          fontWeight: FontWeight.bold,
+                          fontFamily: Constants.exo,
+                        ),
+                      ),
+                      SizedBox(width: 8),
+                      Expanded(
+                        child: TextField(
+                          controller: controller,
+                          keyboardType: TextInputType.phone,
+                          inputFormatters: [_mask],
+                          decoration: InputDecoration(
+                            hint: Text(
+                              "Telefon raqam",
+                              style: TextStyle(
+                                color: AppColors.coolGray,
+                                fontSize: 16.0,
+                                fontFamily: Constants.exo,
+                              ),
+                            ),
+                            border: InputBorder.none,
+                          ),
+                          style: TextStyle(
+                            color: AppColors.blackColor,
+                            fontSize: 16.0,
+                            fontFamily: Constants.exo,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: 16.0),
+                WLoadingButton(
+                  onPressed: () =>
+                      nextPage(context, formatPhone(controller.text)),
+                  isPressed: isPressed,
+                  title: "Davom eting",
+                ),
+              ],
             ),
-            SizedBox(height: 16.0),
-            WLoadingButton(
-              onPressed: () => nextPage(context, formatPhone(controller.text)),
-              isPressed: isPressed,
-              title: "Davom eting",
-            ),
-          ],
+          ),
         ),
       ),
     );
