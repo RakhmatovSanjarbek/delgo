@@ -22,16 +22,30 @@ class WInputText extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.whiteColor,
         borderRadius: BorderRadius.circular(16.0),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 6,
+            offset: Offset(0, 2),
+          ),
+        ],
       ),
       child: TextField(
         controller: controller,
         textCapitalization: TextCapitalization.sentences,
         decoration: InputDecoration(
-          hintText: hintText,
+          hint: Text(
+            hintText,
+            style: TextStyle(
+              color: AppColors.coolGray,
+              fontSize: 16.0,
+              fontFamily: Constants.exo,
+            ),
+          ),
           border: InputBorder.none,
         ),
         style: TextStyle(
-          color: AppColors.blackColor,
+          color: AppColors.softBlack,
           fontSize: 16.0,
           fontFamily: Constants.exo,
         ),

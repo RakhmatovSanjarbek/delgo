@@ -23,6 +23,8 @@ class WLoadingButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: isPressed ? onPressed : null,
         style: ElevatedButton.styleFrom(
+          elevation: 0,
+          shadowColor: AppColors.blackColor.withOpacity(0.25),
           backgroundColor: isPressed
               ? AppColors.mainColor
               : AppColors.greyColor,

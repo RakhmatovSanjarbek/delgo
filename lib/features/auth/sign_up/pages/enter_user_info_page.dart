@@ -1,7 +1,9 @@
 import 'package:delgo/core/colors/app_colors.dart';
+import 'package:delgo/features/auth/sign_up/pages/confirm_code_page.dart';
 import 'package:delgo/features/auth/widgets/w_input_text.dart';
 import 'package:delgo/features/auth/widgets/w_loading_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
 import '../../../../core/constants/constants.dart';
 
@@ -40,52 +42,84 @@ class _EnterUserInfoPageState extends State<EnterUserInfoPage> {
       backgroundColor: AppColors.screenColor,
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: 32.0),
-            GestureDetector(
-              onTap: ()=>Navigator.pop(context),
-              child: Text(
-                "Orqaga",
-                style: TextStyle(
-                  color: AppColors.mainColor,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16.0,
-                  fontFamily: Constants.exo,
+        child: AnimationLimiter(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: AnimationConfiguration.toStaggeredList(
+              duration: const Duration(milliseconds: 1000),
+              childAnimationBuilder: (widget) => SlideAnimation(
+                verticalOffset: 50.0,
+                child: FadeInAnimation(child: widget),
+              ),
+              children: [
+                SizedBox(height: 32.0),
+                GestureDetector(
+                  onTap: () => Navigator.pop(context),
+                  child: Text(
+                    "Orqaga",
+                    style: TextStyle(
+                      color: AppColors.mainColor,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16.0,
+                      fontFamily: Constants.exo,
+                    ),
+                  ),
                 ),
-              ),
+                SizedBox(height: 36.0),
+                Text(
+                  "Ism va familiyangizni kiriting",
+                  style: TextStyle(
+                    color: AppColors.softBlack,
+                    fontSize: 20.0,
+                    fontFamily: Constants.exo,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                SizedBox(height: 16.0),
+                Text(
+                  "DELGO yetkazib beruvchilari sizga murojat qilishi uchun ma'lumotlarni to'ldiring",
+                  style: TextStyle(
+                    color: AppColors.coolGray,
+                    fontSize: 16.0,
+                    fontFamily: Constants.exo,
+                  ),
+                ),
+                SizedBox(height: 16.0),
+                WInputText(controller: firstName, hintText: "Ism"),
+                SizedBox(height: 16.0),
+                WInputText(controller: secondName, hintText: "Familya"),
+                SizedBox(height: 16.0),
+                WLoadingButton(
+                  onPressed: () => nextPage(
+                    context,
+                    widget.phoneNumber,
+                    firstName.text.trim(),
+                    secondName.text.trim(),
+                  ),
+                  title: "Davom etish",
+                  isPressed: isPressed,
+                ),
+              ],
             ),
-            SizedBox(height: 36.0),
-            Text(
-              "Ism va familiyangizni kiriting",
-              style: TextStyle(
-                color: AppColors.blackColor,
-                fontSize: 20.0,
-                fontFamily: Constants.exo,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            SizedBox(height: 16.0),
-            Text(
-              "DELGO yetkazib beruvchilari sizga murojat qilishi uchun ma'lumotlarni to'ldiring",
-              style: TextStyle(
-                color: AppColors.blackColor,
-                fontSize: 16.0,
-                fontFamily: Constants.exo,
-              ),
-            ),
-            SizedBox(height: 16.0),
-            WInputText(controller: firstName, hintText: "Ism"),
-            SizedBox(height: 16.0),
-            WInputText(controller: secondName, hintText: "Familya"),
-            SizedBox(height: 16.0),
-            WLoadingButton(
-              onPressed: () {},
-              title: "Davom etish",
-              isPressed: isPressed,
-            ),
-          ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void nextPage(
+    BuildContext context,
+    String phoneNumber,
+    String firstName,
+    String secondName,
+  ) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ConfirmCodePage(
+          phoneNumber: phoneNumber,
+          firstName: firstName,
+          secondName: secondName,
         ),
       ),
     );
