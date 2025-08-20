@@ -1,3 +1,5 @@
+import 'package:delgo/core/colors/app_colors.dart';
+import 'package:delgo/core/constants/constants.dart';
 import 'package:flutter/material.dart';
 
 class SectionTitle extends StatelessWidget {
@@ -12,7 +14,10 @@ class SectionTitle extends StatelessWidget {
       child: Text(
         title,
         style: TextStyle(
+          // color: AppColors.mainColor,
           fontSize: 20,
+          fontStyle: FontStyle.italic,
+          fontFamily: Constants.exo,
           fontWeight: FontWeight.bold,
         ),
       ),
