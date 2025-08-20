@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 class CategoryCircleCard extends StatelessWidget {
+  final int? id;
   final String imageUrl;
   final String title;
   final VoidCallback? onTap;
@@ -9,7 +10,7 @@ class CategoryCircleCard extends StatelessWidget {
     super.key,
     required this.imageUrl,
     required this.title,
-    this.onTap,
+    this.onTap, this.id,
   });
 
   @override
