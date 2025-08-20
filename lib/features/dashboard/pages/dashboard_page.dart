@@ -43,7 +43,6 @@ class _DashboardPageState extends State<DashboardPage> {
         showUnselectedLabels: true,
         showSelectedLabels: true,
         currentIndex: _currentIndex,
-
         onTap: (index) {
           setState(() {
             _currentIndex = index;
