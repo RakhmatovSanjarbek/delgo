@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:delgo/features/auth/widgets/w_loading_button.dart';
+import 'package:delgo/features/home/page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
 
@@ -238,7 +239,9 @@ class _ConfirmCodePageState extends State<ConfirmCodePage> {
                 ),
                 SizedBox(height: 16.0),
                 WLoadingButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    Navigator.push(context, MaterialPageRoute(builder: (_)=> HomePage()));
+                  },
                   title: "Tasdiqlash",
                   isPressed: isPressed,
                 ),

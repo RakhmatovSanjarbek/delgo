@@ -30,4 +30,5 @@ class AppColors{
   static const primaryBlue = Color(0xFF4285F4);  // Google blue
   static const mintGreen = Color(0xFF4DB6AC);    // Yumshoq yashil
   static const coral = Color(0xFFFF7F50);       // Issiq aksent
+  static const lightBlue = Color(0xFFCFCFF3);
 }
