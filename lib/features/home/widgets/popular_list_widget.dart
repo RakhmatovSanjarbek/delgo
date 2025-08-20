@@ -26,8 +26,8 @@ class PromotionCard extends StatelessWidget {
         children: [
           Image.network(
             imageUrl,
-            height: 180,
-            width: double.infinity, // endi faqat Card ichida ishlaydi
+            height: double.infinity,
+            width: double.infinity,
             fit: BoxFit.cover,
           ),
           Positioned(
