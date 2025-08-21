@@ -1,15 +1,19 @@
 import 'package:delgo/core/colors/app_colors.dart';
 import 'package:delgo/core/constants/constants.dart';
-import 'package:delgo/data/home_lists/categories_list_home.dart';
+import 'package:delgo/data/home_lists/categories_list_home.dart'
+    hide CategoryModel;
+import 'package:delgo/data/home_lists/category_list_home.dart';
 import 'package:delgo/data/home_lists/popular_promotions_list.dart';
 import 'package:delgo/data/home_lists/restaurant_list.dart';
 import 'package:delgo/data/home_lists/traditional_food_list.dart';
-import 'package:delgo/features/home/widgets/category_circle_widget.dart';
-import 'package:delgo/features/home/widgets/chip_card_widget.dart';
-import 'package:delgo/features/home/widgets/popular_list_widget.dart';
-import 'package:delgo/features/home/widgets/restaurant_list.dart';
-import 'package:delgo/features/home/widgets/section_title_widget.dart';
-import 'package:delgo/features/home/widgets/traditional_food_card.dart';
+import 'package:delgo/data/models/category_model.dart';
+import 'package:delgo/features/home/page/category_detail_page.dart';
+import 'package:delgo/features/home/widgets/home_widgets/category_circle_widget.dart';
+import 'package:delgo/features/home/widgets/home_widgets/chip_card_widget.dart';
+import 'package:delgo/features/home/widgets/home_widgets/popular_list_widget.dart';
+import 'package:delgo/features/home/widgets/home_widgets/restaurant_list.dart';
+import 'package:delgo/features/home/widgets/home_widgets/section_title_widget.dart';
+import 'package:delgo/features/home/widgets/home_widgets/traditional_food_card.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
@@ -21,7 +25,12 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final TextEditingController textController = TextEditingController();
+  final category = CategoryListHomeCircle().category;
+
+
+
   int isSelectedIndex = 0;
+
 
   @override
   Widget build(BuildContext context) {
@@ -115,7 +124,7 @@ class _HomePageState extends State<HomePage> {
                         );
                         CategoriesListHome.categories.insert(0, selected);
                         isSelectedIndex =
-                            0; // endi doim birinchi tanlangan bo‘ladi
+                        0; // endi doim birinchi tanlangan bo‘ladi
                       });
                     },
                   );
@@ -130,32 +139,23 @@ class _HomePageState extends State<HomePage> {
               // 1 qatorda 4 ta
               shrinkWrap: true,
               physics: NeverScrollableScrollPhysics(),
-              children: [
-                CategoryCircleCard(
-                  imageUrl:
-                      "https://www.wildfrontierstravel.com/media/cache/page_image_large/upload/cc/2364a0d7/dreamstimemaximum_197215327.jpeg",
-                  title: "Mashhur taomlar",
-                ),
-                CategoryCircleCard(
-                  imageUrl:
-                      "https://wizabroad.com/uzbekistan/wp-content/uploads/sites/2/2024/11/Food-Options-for-International-Students-in-Uzbekistan.jpg",
-                  title: "Milliy taomlar",
-                ),
-                CategoryCircleCard(
-                  imageUrl:
-                      "https://static.vecteezy.com/system/resources/previews/052/792/818/non_2x/restaurant-logo-design-vector.jpg",
-                  title: "Restoranlar",
-                ),
-                CategoryCircleCard(
-                  imageUrl:
-                      "https://w7.pngwing.com/pngs/616/784/png-transparent-lemonade-fizzy-drinks-lemonade-food-juice-lemonade-thumbnail.png",
-                  title: "Ichimliklar",
-                ),
-              ],
+              children: category.map((cat) {
+                return GestureDetector(
+                  onTap: () {
+                    Navigator.push(context, MaterialPageRoute(
+                        builder: (context) =>
+                            CategoryDetailPage()));
+                  },
+                  child: CategoryCircleCard(
+                    imageUrl: cat.imageUrl,
+                    title: cat.title,
+                  ),
+                );
+              }).toList(),
             ),
 
-            SectionTitle("Mashhur taomlar"),
 
+            SectionTitle("Chegirmalar"),
             SizedBox(
               height: 230,
               child: ListView.builder(
@@ -178,6 +178,7 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
 
+
             SectionTitle('Milliy Taomlar'),
             SizedBox(
               height: 280,
@@ -186,13 +187,18 @@ class _HomePageState extends State<HomePage> {
                 scrollDirection: Axis.horizontal,
                 itemCount: TraditionalFoodList.milliyTaomlar.length,
                 itemBuilder: (context, index) {
-                  final milliyFood =
-                      TraditionalFoodList.milliyTaomlar[index]; // Model
-
-                  return SizedBox(
-                    width: 320,
-                    child: MilliyTaomCard(
-                      taom: milliyFood, // Modelni uzatamiz
+                  final milliyFood = TraditionalFoodList.milliyTaomlar[index];
+                  return GestureDetector(
+                    onTap: () {
+                      Navigator.push(context, MaterialPageRoute(
+                          builder: (context) => CategoryDetailPage()));
+                    },
+                    child: SizedBox(
+                      width: 320,
+                      child: MilliyTaomCard(
+                        taom: MilliyTaomModel.fromMap(
+                            milliyFood), // Modelni uzatamiz
+                      ),
                     ),
                   );
                 },
@@ -222,6 +228,10 @@ class _HomePageState extends State<HomePage> {
             ),
           ],
         ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        child: Icon(Icons.food_bank_sharp),
+        onPressed: () {},
       ),
     );
   }
