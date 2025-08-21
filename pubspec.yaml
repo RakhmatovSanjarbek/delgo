@@ -54,6 +54,9 @@ dependencies:
   #svg
   flutter_svg: ^2.2.0
 
+  #preferences
+  shared_preferences: ^2.5.3
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -86,6 +89,7 @@ flutter:
     - assets/logo/
     - assets/svg/
     - assets/lottie/
+    - assets/img/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

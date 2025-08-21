@@ -46,7 +46,7 @@ class _EnterUserInfoPageState extends State<EnterUserInfoPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: AnimationConfiguration.toStaggeredList(
-              duration: const Duration(milliseconds: 1000),
+              duration: const Duration(milliseconds: 800),
               childAnimationBuilder: (widget) => SlideAnimation(
                 verticalOffset: 50.0,
                 child: FadeInAnimation(child: widget),
