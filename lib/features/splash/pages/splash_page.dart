@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:delgo/core/colors/app_colors.dart';
 import 'package:delgo/core/extensions/padding_extensions.dart';
 import 'package:delgo/features/dashboard/pages/dashboard_page.dart';
-import 'package:delgo/features/on_boarding/pages/on_boarding_page.dart';
 import 'package:flutter/material.dart';
 
 class SplashPage extends StatefulWidget {
