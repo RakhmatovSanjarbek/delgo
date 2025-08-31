@@ -54,6 +54,9 @@ dependencies:
   #svg
   flutter_svg: ^2.2.0
 
+  #scrollable_positioned_list
+  scrollable_positioned_list: ^0.3.8
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

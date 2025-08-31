@@ -1,6 +1,7 @@
 import 'package:delgo/core/colors/app_colors.dart';
 import 'package:delgo/core/constants/constants.dart';
 import 'package:delgo/core/svg/app_svg.dart';
+import 'package:delgo/features/home/page/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -14,7 +15,7 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage> {
   int _currentIndex = 0;
   final List<Widget> _screens = [
-    const Center(child: Text("Home")),
+    HomePage(),
     const Center(child: Text("Shopping")),
     const Center(child: Text("List")),
     const Center(child: Text("Profile")),
