@@ -6,6 +6,7 @@ import 'package:delgo/features/home/widgets/category_detail_page_big_all_widget/
 import 'package:delgo/features/home/widgets/category_detail_page_widget/tool_bar.dart';
 import 'package:delgo/features/home/widgets/home_widgets/section_title_widget.dart';
 import 'package:flutter/material.dart';
+import '../../../data/models/category_model.dart';
 
 class CategoryDetailPage extends StatefulWidget {
 
@@ -14,6 +15,7 @@ class CategoryDetailPage extends StatefulWidget {
   @override
   State<CategoryDetailPage> createState() => _CategoryDetailPageState();
 }
+
 class _CategoryDetailPageState extends State<CategoryDetailPage> {
   late MilliyTaomModel milliyTaomModel;
 
@@ -21,8 +23,6 @@ class _CategoryDetailPageState extends State<CategoryDetailPage> {
 
   @override
   Widget build(BuildContext context) {
-
-
     return Scaffold(
       backgroundColor: AppColors.screenColor,
 
@@ -125,7 +125,6 @@ class _CategoryDetailPageState extends State<CategoryDetailPage> {
             ),
           ),
 
-
           // 🔹 Banner / aksiya
           SliverToBoxAdapter(
             child: Padding(
@@ -186,6 +185,28 @@ class _CategoryDetailPageState extends State<CategoryDetailPage> {
           ),
         ],
       ),
+    );
+  }
+}
+
+// 🔹 InfoItem widgeti (icon + matn)
+class _InfoItem extends StatelessWidget {
+  final IconData icon;
+  final String text;
+
+  const _InfoItem({required this.icon, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Icon(icon, color: Colors.deepPurple, size: 28),
+        const SizedBox(height: 4),
+        Text(
+          text,
+          style: const TextStyle(fontSize: 12),
+        ),
+      ],
     );
   }
 }
