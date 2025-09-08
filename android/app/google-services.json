@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "225934975202",
+    "project_id": "delgo-fe9ac",
+    "storage_bucket": "delgo-fe9ac.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:225934975202:android:5ffb319c55c3869eb43ebb",
+        "android_client_info": {
+          "package_name": "com.example.delgo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjXinm2z4QHpregJyWzM9xDOGyfW5ji1U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

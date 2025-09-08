@@ -1,6 +1,6 @@
 import 'package:delgo/core/colors/app_colors.dart';
 import 'package:delgo/core/constants/constants.dart';
-import 'package:delgo/features/auth/sign_up/pages/enter_phone_page.dart';
+import 'package:delgo/features/auth/pages/enter_phone_page.dart';
 import 'package:delgo/features/on_boarding/widgets/w_on_boarding.dart';
 import 'package:flutter/material.dart';
 
@@ -40,9 +40,10 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
     return Scaffold(
       body: WOnBoarding(
         introductionList: list,
-        onTapSkipButton: () => Navigator.pushReplacement(
+        onTapSkipButton: () => Navigator.pushNamedAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (context) => EnterPhonePage()),
+          "/login",
+          (route) => false,
         ),
         backgroudColor: AppColors.screenColor,
         foregroundColor: AppColors.mainColor,
@@ -50,7 +51,7 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
           fontSize: 14.0,
           color: AppColors.mainColor,
           fontWeight: FontWeight.bold,
-          fontFamily: Constants.exo
+          fontFamily: Constants.exo,
         ),
       ),
     );

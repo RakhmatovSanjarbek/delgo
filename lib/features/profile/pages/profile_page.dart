@@ -1,4 +1,5 @@
 import 'package:delgo/core/colors/app_colors.dart';
+import 'package:delgo/core/constants/constants.dart';
 import 'package:delgo/core/extensions/snackbar_extension.dart';
 import 'package:delgo/core/svg/app_svg.dart';
 import 'package:delgo/features/dialog/custom_alert_dialog.dart';
@@ -8,6 +9,7 @@ import 'package:delgo/features/profile/widgets/w_select_theme.dart';
 import 'package:delgo/features/profile/widgets/w_user_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -40,12 +42,8 @@ class _ProfilePageState extends State<ProfilePage> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       context: context,
-      builder: (context){
-        return Wrap(
-          children: [
-            WSelectLanguage()
-          ],
-        );
+      builder: (context) {
+        return Wrap(children: [WSelectLanguage()]);
       },
     );
   }
@@ -57,12 +55,8 @@ class _ProfilePageState extends State<ProfilePage> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
       context: context,
-      builder: (context){
-        return Wrap(
-          children: [
-            WSelectTheme()
-          ],
-        );
+      builder: (context) {
+        return Wrap(children: [WSelectTheme()]);
       },
     );
   }
@@ -119,13 +113,13 @@ class _ProfilePageState extends State<ProfilePage> {
                 WActionButton(
                   svgIcon: AppSvg.icTranslate,
                   title: "Til",
-                  onPressed: () =>_selectLanguage(context),
+                  onPressed: () => _selectLanguage(context),
                 ),
                 const SizedBox(height: 8.0),
                 WActionButton(
                   svgIcon: AppSvg.icNight,
                   title: "Mavzu",
-                  onPressed: () =>_selectTheme(context),
+                  onPressed: () => _selectTheme(context),
                 ),
                 const SizedBox(height: 8.0),
                 WActionButton(
@@ -143,7 +137,8 @@ class _ProfilePageState extends State<ProfilePage> {
                 WActionButton(
                   svgIcon: AppSvg.icInfo,
                   title: "Ilova haqida (versiya 0.0.1)",
-                  onPressed: () {},
+                  onPressed: () {
+                  },
                 ),
                 const SizedBox(height: 8.0),
                 WActionButton(
@@ -160,5 +155,10 @@ class _ProfilePageState extends State<ProfilePage> {
         ),
       ),
     );
+  }
+
+  Future<String?> getToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(Constants.token);
   }
 }

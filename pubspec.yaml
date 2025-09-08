@@ -57,6 +57,21 @@ dependencies:
   #preferences
   shared_preferences: ^2.5.3
 
+  #http
+  http: ^1.2.1
+
+  #bloc
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+
+  #device
+  device_info_plus: ^11.5.0
+  platform: ^3.1.6
+
+  #firebase
+  firebase_core: ^4.1.0
+  firebase_messaging: ^16.0.1
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
