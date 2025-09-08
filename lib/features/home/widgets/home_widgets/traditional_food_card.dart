@@ -1,3 +1,4 @@
+import 'package:delgo/core/colors/app_colors.dart';
 import 'package:delgo/data/home_lists/traditional_food_list.dart';
 import 'package:flutter/material.dart';
 
@@ -69,11 +70,12 @@ class MilliyTaomCard extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.directions_walk, color: Colors.purple, size: 16),
+                        const Icon(Icons.directions_walk, color: AppColors.mainColor, size: 16),
                         const SizedBox(width: 4),
                         Text(
                           taom.extraLabel!,
-                          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+                          style: const TextStyle(color: AppColors.mainColor,
+                              fontSize: 12, fontWeight: FontWeight.w500),
                         ),
                       ],
                     ),
@@ -91,7 +93,7 @@ class MilliyTaomCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    taom.deliveryTime!,
+                    taom.deliveryTime,
                     style: const TextStyle(color: Colors.white, fontSize: 12),
                   ),
                 ),

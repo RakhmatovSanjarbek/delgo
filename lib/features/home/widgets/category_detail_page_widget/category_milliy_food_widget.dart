@@ -78,7 +78,6 @@ class CategoryMilliyFoodWidget extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 6),
-
                 Text(
                   milliyTaomModel.name,
                   style: const TextStyle(
