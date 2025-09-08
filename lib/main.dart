@@ -1,6 +1,5 @@
 import 'package:delgo/core/colors/app_colors.dart';
 import 'package:delgo/core/constants/constants.dart';
-import 'package:delgo/features/home/page/home_page.dart';
 import 'package:delgo/features/splash/pages/splash_page.dart';
 import 'package:flutter/material.dart';
 

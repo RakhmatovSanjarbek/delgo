@@ -82,7 +82,7 @@ class RestaurantCard extends StatelessWidget {
                     ),
                     child: const Text(
                       "🚴 Bepul yetkazib berish",
-                      style: TextStyle(color: Colors.purple, fontSize: 12),
+                      style: TextStyle(color: AppColors.mainColor, fontSize: 12),
                     ),
                   ),
                 ),

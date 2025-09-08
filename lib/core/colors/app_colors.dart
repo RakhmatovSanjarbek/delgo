@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 class AppColors {
   static const mainColor = Color(0xFF2F3290);
+  static const circleColor = Color(0xFFFFFFFF);
   static const screenColor = Color(0xFFFAFAFA);
   static const blackColor = Color(0xFF000000);
   static const whiteColor = Color(0xFFFFFFFF);

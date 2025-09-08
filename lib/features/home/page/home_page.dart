@@ -6,8 +6,8 @@ import 'package:delgo/data/home_lists/category_list_home.dart';
 import 'package:delgo/data/home_lists/popular_promotions_list.dart';
 import 'package:delgo/data/home_lists/restaurant_list.dart';
 import 'package:delgo/data/home_lists/traditional_food_list.dart';
-import 'package:delgo/data/models/category_model.dart';
 import 'package:delgo/features/home/page/category_detail_page.dart';
+import 'package:delgo/features/home/page/test_ex.dart';
 import 'package:delgo/features/home/widgets/home_widgets/category_circle_widget.dart';
 import 'package:delgo/features/home/widgets/home_widgets/chip_card_widget.dart';
 import 'package:delgo/features/home/widgets/home_widgets/popular_list_widget.dart';
@@ -15,6 +15,7 @@ import 'package:delgo/features/home/widgets/home_widgets/restaurant_list.dart';
 import 'package:delgo/features/home/widgets/home_widgets/section_title_widget.dart';
 import 'package:delgo/features/home/widgets/home_widgets/traditional_food_card.dart';
 import 'package:flutter/material.dart';
+import 'package:delgo/features/home/page/category_detail_page_big_all.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -62,7 +63,8 @@ class _HomePageState extends State<HomePage> {
                   size: 26,
                 ),
               ),
-              onPressed: () {},
+              onPressed: () {
+              },
             ),
           ),
         ],
@@ -164,14 +166,21 @@ class _HomePageState extends State<HomePage> {
                 itemCount: PopularPromotionsList.promotions.length,
                 itemBuilder: (context, index) {
                   final promotion = PopularPromotionsList.promotions[index];
-                  return SizedBox(
-                    width: 280,
-                    child: PromotionCard(
-                      imageUrl: promotion["imageUrl"].toString(),
-                      title: promotion['title'].toString(),
-                      description: promotion['description'].toString(),
-                      discount: promotion['discount'].toString(),
-                      validUntil: promotion['validUntil'].toString(),
+                  return GestureDetector(
+                    onTap: (){
+                      Navigator.push(context, MaterialPageRoute(
+                          builder: (context) =>
+                              TestEx()));
+                    },
+                    child: SizedBox(
+                      width: 280,
+                      child: PromotionCard(
+                        imageUrl: promotion["imageUrl"].toString(),
+                        title: promotion['title'].toString(),
+                        description: promotion['description'].toString(),
+                        discount: promotion['discount'].toString(),
+                        validUntil: promotion['validUntil'].toString(),
+                      ),
                     ),
                   );
                 },
@@ -231,7 +240,11 @@ class _HomePageState extends State<HomePage> {
       ),
       floatingActionButton: FloatingActionButton(
         child: Icon(Icons.food_bank_sharp),
-        onPressed: () {},
+        onPressed: () {
+          Navigator.push(context, MaterialPageRoute(
+              builder: (context) =>
+                  CategoryDetailPageBigAll()));
+        },
       ),
     );
   }
