@@ -223,28 +223,26 @@ class _HomePageState extends State<HomePage> {
               itemCount: Restaurants.restaurants.length,
               itemBuilder: (context, index) {
                 final r = Restaurants.restaurants[index];
-                return RestaurantCard(
-                  name: r["name"],
-                  imageUrl: r["imageUrl"],
-                  categories: r["categories"],
-                  rating: r["rating"],
-                  deliveryTime: r["deliveryTime"],
-                  location: r["location"],
-                  workingHours: r["workingHours"],
-                  freeDelivery: r["freeDelivery"],
+                return GestureDetector(
+                  onTap:() {
+                  Navigator.push(context, MaterialPageRoute(
+                      builder: (context) => TestEx()));
+                },
+                  child: RestaurantCard(
+                    name: r["name"],
+                    imageUrl: r["imageUrl"],
+                    categories: r["categories"],
+                    rating: r["rating"],
+                    deliveryTime: r["deliveryTime"],
+                    location: r["location"],
+                    workingHours: r["workingHours"],
+                    freeDelivery: r["freeDelivery"],
+                  ),
                 );
               },
             ),
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        child: Icon(Icons.food_bank_sharp),
-        onPressed: () {
-          Navigator.push(context, MaterialPageRoute(
-              builder: (context) =>
-                  CategoryDetailPageBigAll()));
-        },
       ),
     );
   }
