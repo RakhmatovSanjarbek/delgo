@@ -1,6 +1,7 @@
 import 'package:delgo/core/colors/app_colors.dart';
 import 'package:delgo/core/constants/constants.dart';
 import 'package:delgo/core/network/api_client.dart';
+import 'package:delgo/core/service/auth_service.dart';
 import 'package:delgo/data/datasources/auth_remote_data_source.dart';
 import 'package:delgo/data/repositories/auth_repository_impl.dart';
 import 'package:delgo/features/auth/bloc/auth_bloc.dart';
@@ -39,6 +40,7 @@ class MyApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: 'Delgo',
         initialRoute: "/splash",
+        navigatorKey: AuthService.navigatorKey,
         routes: {
           "/splash": (context) => SplashPage(),
           "/login": (context) => EnterPhonePage(),
