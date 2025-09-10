@@ -59,6 +59,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
             fcmToken: event.fcmToken,
           ),
         );
+
         if (res.token != null) {
           final prefs = await SharedPreferences.getInstance();
           await prefs.setString(Constants.token, res.token!);
@@ -66,7 +67,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
         emit(AuthSuccess(res));
       } catch (e) {
-        emit(AuthFailure(e.toString()));
+        final message = e.toString().replaceFirst("Exception: ", "");
+        emit(AuthFailure(message));
       }
     });
   }

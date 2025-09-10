@@ -4,10 +4,10 @@ import '../constants/constants.dart';
 
 class ApiClient {
   Future<Map<String, dynamic>> post(
-    String endpoint, {
-    Map<String, dynamic>? body,
-    Map<String, String>? queryParams,
-  }) async {
+      String endpoint, {
+        Map<String, dynamic>? body,
+        Map<String, String>? queryParams,
+      }) async {
     final uri = Uri.parse(
       "${Constants.baseUrl}$endpoint",
     ).replace(queryParameters: {"lang": "uz", ...?queryParams});
@@ -22,8 +22,12 @@ class ApiClient {
       return jsonDecode(response.body);
     } else if (response.statusCode == 404) {
       throw Exception("404");
+    } else if (response.statusCode == 401) {
+      final decoded = jsonDecode(response.body);
+      throw Exception(decoded["message"] ?? "401 Unauthorized");
     } else {
       throw Exception(response.body);
     }
   }
 }
+

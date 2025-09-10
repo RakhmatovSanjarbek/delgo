@@ -9,6 +9,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_staggered_animations/flutter_staggered_animations.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../core/colors/app_colors.dart';
 import '../../../core/constants/constants.dart';
@@ -72,46 +73,32 @@ class _ConfirmCodePageState extends State<ConfirmCodePage> {
         AndroidDeviceInfo androidInfo = await deviceInfo.androidInfo;
         setState(() {
           deviceType = 'android';
-          deviceModel = androidInfo.model;
-          deviceId = androidInfo.id;
+          deviceModel = (androidInfo.model.isNotEmpty)
+              ? androidInfo.model
+              : "${androidInfo.brand} ${androidInfo.device}";
+          deviceId = androidInfo.id.isNotEmpty
+              ? androidInfo.id
+              : const Uuid().v4();
         });
       } else if (Platform.isIOS) {
         IosDeviceInfo iosInfo = await deviceInfo.iosInfo;
         setState(() {
           deviceType = 'ios';
-          deviceModel = iosInfo.model;
-          deviceId = iosInfo.identifierForVendor ?? 'Noma\'lum';
-        });
-      } else if (Platform.isWindows) {
-        WindowsDeviceInfo windowsInfo = await deviceInfo.windowsInfo;
-        setState(() {
-          deviceType = 'windows';
-          deviceModel = 'windows device';
-          deviceId = windowsInfo.deviceId;
-        });
-      } else if (Platform.isMacOS) {
-        MacOsDeviceInfo macInfo = await deviceInfo.macOsInfo;
-        setState(() {
-          deviceType = 'macos';
-          deviceModel = macInfo.model;
-          deviceId = macInfo.systemGUID ?? 'Noma\'lum';
-        });
-      } else if (Platform.isLinux) {
-        LinuxDeviceInfo linuxInfo = await deviceInfo.linuxInfo;
-        setState(() {
-          deviceType = 'linux';
-          deviceModel = 'linux device';
-          deviceId = linuxInfo.machineId ?? 'Noma\'lum';
+          deviceModel = (iosInfo.model.isNotEmpty)
+              ? iosInfo.model
+              : "iPhone";
+          deviceId = iosInfo.identifierForVendor ?? const Uuid().v4();
         });
       }
     } catch (e) {
       setState(() {
         deviceType = 'xato';
         deviceModel = 'xato: $e';
-        deviceId = 'xato';
+        deviceId = const Uuid().v4();
       });
     }
   }
+
 
   void startTimer() {
     _timer?.cancel();
@@ -231,7 +218,6 @@ class _ConfirmCodePageState extends State<ConfirmCodePage> {
         listener: (BuildContext context, AuthState state) {
           if (state is AuthSuccess) {
             if (state.response.token != null) {
-              context.showSnackBarMessage(state.response.message);
               Navigator.pushNamedAndRemoveUntil(
                 context,
                 "/dashboard",
