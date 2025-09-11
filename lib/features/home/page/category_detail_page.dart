@@ -179,34 +179,12 @@ class _CategoryDetailPageState extends State<CategoryDetailPage> {
                 crossAxisCount: 2,
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                childAspectRatio: 0.65,
+                childAspectRatio: 0.73,
               ),
             ),
           ),
         ],
       ),
-    );
-  }
-}
-
-// 🔹 InfoItem widgeti (icon + matn)
-class _InfoItem extends StatelessWidget {
-  final IconData icon;
-  final String text;
-
-  const _InfoItem({required this.icon, required this.text});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Icon(icon, color: Colors.deepPurple, size: 28),
-        const SizedBox(height: 4),
-        Text(
-          text,
-          style: const TextStyle(fontSize: 12),
-        ),
-      ],
     );
   }
 }

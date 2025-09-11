@@ -1,39 +1,30 @@
-import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
-
-import '../models/category_model/category_model.dart';
+import 'package:delgo/core/constants/constants.dart';
+import 'package:delgo/core/network/api_client.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class CategoryRemoteDataSource {
-  final Dio dio;
+  final ApiClient apiClient;
+  CategoryRemoteDataSource(this.apiClient);
 
-  CategoryRemoteDataSource(this.dio);
+  Future<String?> getSavedToken() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(Constants.token);
+  }
 
-  Future<List<CategoryModel>> getCategories() async {
-    try {
-      final response = await dio.get(
-        "/api/mobile-client/category",
-        queryParameters: {
-          "lang": "en",
-        },
-        options: Options(
-          headers: {
-            "Accept": "application/json",
+  Future<List<dynamic>> getCategories() async {
+    final token = await getSavedToken();
 
-          },
-        ),
-      );
+    if (token == null) {
+      throw Exception("Token mavjud emas. Iltimos login qiling.");
+    }
 
+    final client = ApiClient(token: token);
+    final response = await client.get("/api/mobile-client/category");
 
-
-      if (response.statusCode == 200) {
-        final List data = response.data as List;
-        return data.map((json) => CategoryModel.fromJson(json)).toList();
-      } else {
-        throw Exception("❌ Failed with code: ${response.statusCode}");
-      }
-    } catch (e) {
-      throw Exception("❌ Category yuklashda xatolik: $e");
+    if (response["data"] is List) {
+      return response["data"];
+    } else {
+      throw Exception("Kategoriya ma'lumotlari noto‘g‘ri formatda keldi: ${response["data"]}");
     }
   }
 }
-

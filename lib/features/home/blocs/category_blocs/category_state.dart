@@ -2,8 +2,8 @@ part of 'category_bloc.dart';
 
 @freezed
 class CategoryState with _$CategoryState {
-  const factory CategoryState.initial() = _Initial;
-  factory CategoryState.loading() = _Loading;
-  factory CategoryState.loaded(List<CategoryModel> categoriesM) = _Loaded;
-  factory CategoryState.error(String message) = _Error;
+  const factory CategoryState.initial() = Initial;
+  const factory CategoryState.loading() = Loading;
+  const factory CategoryState.loaded(List<CategoryEntity> categoriesM) = Loaded;
+  const factory CategoryState.error(String message) = Error;
 }

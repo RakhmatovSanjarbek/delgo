@@ -23,7 +23,7 @@ CategoryModel _$CategoryModelFromJson(Map<String, dynamic> json) {
 mixin _$CategoryModel {
   int get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  String? get imageUrl => throw _privateConstructorUsedError;
+  String get image => throw _privateConstructorUsedError;
 
   /// Serializes this CategoryModel to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -42,7 +42,7 @@ abstract class $CategoryModelCopyWith<$Res> {
     $Res Function(CategoryModel) then,
   ) = _$CategoryModelCopyWithImpl<$Res, CategoryModel>;
   @useResult
-  $Res call({int id, String name, String? imageUrl});
+  $Res call({int id, String name, String image});
 }
 
 /// @nodoc
@@ -59,11 +59,7 @@ class _$CategoryModelCopyWithImpl<$Res, $Val extends CategoryModel>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? imageUrl = freezed,
-  }) {
+  $Res call({Object? id = null, Object? name = null, Object? image = null}) {
     return _then(
       _value.copyWith(
             id: null == id
@@ -74,10 +70,10 @@ class _$CategoryModelCopyWithImpl<$Res, $Val extends CategoryModel>
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
                       as String,
-            imageUrl: freezed == imageUrl
-                ? _value.imageUrl
-                : imageUrl // ignore: cast_nullable_to_non_nullable
-                      as String?,
+            image: null == image
+                ? _value.image
+                : image // ignore: cast_nullable_to_non_nullable
+                      as String,
           )
           as $Val,
     );
@@ -93,7 +89,7 @@ abstract class _$$CategoryModelImplCopyWith<$Res>
   ) = __$$CategoryModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String name, String? imageUrl});
+  $Res call({int id, String name, String image});
 }
 
 /// @nodoc
@@ -109,11 +105,7 @@ class __$$CategoryModelImplCopyWithImpl<$Res>
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? imageUrl = freezed,
-  }) {
+  $Res call({Object? id = null, Object? name = null, Object? image = null}) {
     return _then(
       _$CategoryModelImpl(
         id: null == id
@@ -124,10 +116,10 @@ class __$$CategoryModelImplCopyWithImpl<$Res>
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
                   as String,
-        imageUrl: freezed == imageUrl
-            ? _value.imageUrl
-            : imageUrl // ignore: cast_nullable_to_non_nullable
-                  as String?,
+        image: null == image
+            ? _value.image
+            : image // ignore: cast_nullable_to_non_nullable
+                  as String,
       ),
     );
   }
@@ -139,7 +131,7 @@ class _$CategoryModelImpl implements _CategoryModel {
   const _$CategoryModelImpl({
     required this.id,
     required this.name,
-    this.imageUrl,
+    required this.image,
   });
 
   factory _$CategoryModelImpl.fromJson(Map<String, dynamic> json) =>
@@ -150,11 +142,11 @@ class _$CategoryModelImpl implements _CategoryModel {
   @override
   final String name;
   @override
-  final String? imageUrl;
+  final String image;
 
   @override
   String toString() {
-    return 'CategoryModel(id: $id, name: $name, imageUrl: $imageUrl)';
+    return 'CategoryModel(id: $id, name: $name, image: $image)';
   }
 
   @override
@@ -164,13 +156,12 @@ class _$CategoryModelImpl implements _CategoryModel {
             other is _$CategoryModelImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.imageUrl, imageUrl) ||
-                other.imageUrl == imageUrl));
+            (identical(other.image, image) || other.image == image));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, name, imageUrl);
+  int get hashCode => Object.hash(runtimeType, id, name, image);
 
   /// Create a copy of CategoryModel
   /// with the given fields replaced by the non-null parameter values.
@@ -190,7 +181,7 @@ abstract class _CategoryModel implements CategoryModel {
   const factory _CategoryModel({
     required final int id,
     required final String name,
-    final String? imageUrl,
+    required final String image,
   }) = _$CategoryModelImpl;
 
   factory _CategoryModel.fromJson(Map<String, dynamic> json) =
@@ -201,7 +192,7 @@ abstract class _CategoryModel implements CategoryModel {
   @override
   String get name;
   @override
-  String? get imageUrl;
+  String get image;
 
   /// Create a copy of CategoryModel
   /// with the given fields replaced by the non-null parameter values.
