@@ -6,9 +6,11 @@ import 'package:delgo/data/home_lists/category_list_home.dart';
 import 'package:delgo/data/home_lists/popular_promotions_list.dart';
 import 'package:delgo/data/home_lists/restaurant_list.dart';
 import 'package:delgo/data/home_lists/traditional_food_list.dart';
+import 'package:delgo/features/home/blocs/category_blocs/category_bloc.dart';
 import 'package:delgo/features/home/page/category_detail_page.dart';
 import 'package:delgo/features/home/page/test_ex.dart';
 import 'package:delgo/features/home/widgets/home_widgets/category_circle_widget.dart';
+import 'package:delgo/features/home/widgets/home_widgets/category_item_widgetT.dart';
 import 'package:delgo/features/home/widgets/home_widgets/chip_card_widget.dart';
 import 'package:delgo/features/home/widgets/home_widgets/popular_list_widget.dart';
 import 'package:delgo/features/home/widgets/home_widgets/restaurant_list.dart';
@@ -16,6 +18,7 @@ import 'package:delgo/features/home/widgets/home_widgets/section_title_widget.da
 import 'package:delgo/features/home/widgets/home_widgets/traditional_food_card.dart';
 import 'package:flutter/material.dart';
 import 'package:delgo/features/home/page/category_detail_page_big_all.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -27,7 +30,6 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final TextEditingController textController = TextEditingController();
   final category = CategoryListHomeCircle().category;
-
 
 
   int isSelectedIndex = 0;
@@ -63,8 +65,7 @@ class _HomePageState extends State<HomePage> {
                   size: 26,
                 ),
               ),
-              onPressed: () {
-              },
+              onPressed: () {},
             ),
           ),
         ],
@@ -106,33 +107,71 @@ class _HomePageState extends State<HomePage> {
             ),
 
             // ('Kategoriyalar'),
-            SizedBox(
-              height: 60,
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                shrinkWrap: true,
-                itemCount: CategoriesListHome.categories.length,
-                itemBuilder: (context, index) {
-                  final category = CategoriesListHome.categories[index];
-                  return CategoryChipCardWidget(
-                    icon: category.icon,
-                    label: category.label,
-                    isSelected: isSelectedIndex == index,
-                    onTap: () {
-                      setState(() {
-                        // 🔹 Tanlangan elementni list boshiga olib chiqamiz
-                        final selected = CategoriesListHome.categories.removeAt(
-                          index,
+            BlocBuilder<CategoryBloc, CategoryState>(
+              builder: (context, state) {
+                if (state is Loading) {
+                  return const Center(child: CircularProgressIndicator());
+                } else if (state is Loaded) {
+                  final categories = state.categoriesM; // ✅ Bloc-dan kelgan data
+                  return SizedBox(
+                    height: 48,
+                    child: ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: categories.length,
+                      itemBuilder: (context, index) {
+                        final category = categories[index];
+                        return CategoryChipCardWidget(
+                          image: category.image ?? "", // 🔹 API'dan kelgan rasm
+                          label: category.name,           // 🔹 API'dan kelgan nom
+                          isSelected: isSelectedIndex == index,
+                          onTap: () {
+                            setState(() {
+                            });
+                          },
                         );
-                        CategoriesListHome.categories.insert(0, selected);
-                        isSelectedIndex =
-                        0; // endi doim birinchi tanlangan bo‘ladi
-                      });
-                    },
+                      },
+                    ),
                   );
-                },
-              ),
+                } else if (state is Error) {
+                  return Center(child: Text(" error"));
+                }
+                return const SizedBox.shrink();
+              },
             ),
+
+            SectionTitle("Tanlovlar"),
+            // apidan
+            BlocBuilder<CategoryBloc, CategoryState>(
+              builder: (context, state) {
+                return state.when(
+                  initial: () =>
+                  const Center(
+                      child: Text("Boshlash uchun yuklash tugmasini bosing")),
+                  loading: () =>
+                  const Center(child: CircularProgressIndicator()),
+                  loaded: (categories) =>
+                      SizedBox(
+                        height: 136,
+                        child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          shrinkWrap: true,
+                          // physics: NeverScrollableScrollPhysics(),
+                          itemCount: categories.length,
+                          itemBuilder: (context, index) {
+                            final category = categories[index];
+                            return CategoryItemWidgetT(
+                              name: category.name,
+                              imageUrl: category.image,
+                              onTap: () {},
+                            );
+                          },
+                        ),
+                      ),
+                  error: (msg) => Center(child: Text(msg)),
+                );
+              },
+            ),
+
 
             SizedBox(height: 16),
             GridView.count(
@@ -167,7 +206,7 @@ class _HomePageState extends State<HomePage> {
                 itemBuilder: (context, index) {
                   final promotion = PopularPromotionsList.promotions[index];
                   return GestureDetector(
-                    onTap: (){
+                    onTap: () {
                       Navigator.push(context, MaterialPageRoute(
                           builder: (context) =>
                               TestEx()));
@@ -223,28 +262,26 @@ class _HomePageState extends State<HomePage> {
               itemCount: Restaurants.restaurants.length,
               itemBuilder: (context, index) {
                 final r = Restaurants.restaurants[index];
-                return RestaurantCard(
-                  name: r["name"],
-                  imageUrl: r["imageUrl"],
-                  categories: r["categories"],
-                  rating: r["rating"],
-                  deliveryTime: r["deliveryTime"],
-                  location: r["location"],
-                  workingHours: r["workingHours"],
-                  freeDelivery: r["freeDelivery"],
+                return GestureDetector(
+                  onTap: () {
+                    Navigator.push(context, MaterialPageRoute(
+                        builder: (context) => TestEx()));
+                  },
+                  child: RestaurantCard(
+                    name: r["name"],
+                    imageUrl: r["imageUrl"],
+                    categories: r["categories"],
+                    rating: r["rating"],
+                    deliveryTime: r["deliveryTime"],
+                    location: r["location"],
+                    workingHours: r["workingHours"],
+                    freeDelivery: r["freeDelivery"],
+                  ),
                 );
               },
             ),
           ],
         ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        child: Icon(Icons.food_bank_sharp),
-        onPressed: () {
-          Navigator.push(context, MaterialPageRoute(
-              builder: (context) =>
-                  CategoryDetailPageBigAll()));
-        },
       ),
     );
   }

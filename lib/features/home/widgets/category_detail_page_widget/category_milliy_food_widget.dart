@@ -74,7 +74,7 @@ class CategoryMilliyFoodWidget extends StatelessWidget {
                   style: const TextStyle(
                     color: AppColors.mainColor,
                     fontWeight: FontWeight.bold,
-                    fontSize: 15,
+                    fontSize: 13,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -82,7 +82,7 @@ class CategoryMilliyFoodWidget extends StatelessWidget {
                   milliyTaomModel.name,
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
-                    fontSize: 16,
+                    fontSize: 14,
                   ),
                 ),
               ],

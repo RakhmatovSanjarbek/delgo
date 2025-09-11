@@ -171,7 +171,7 @@ class _CategoryDetailPageBigAllState extends State<TestEx> {
                   crossAxisCount: 2,
                   mainAxisSpacing: 12,
                   crossAxisSpacing: 12,
-                  childAspectRatio: 0.65,
+                  childAspectRatio: 0.73,
                 ),
               ),
             ),
