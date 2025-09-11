@@ -6,6 +6,7 @@ import 'package:delgo/data/home_lists/category_list_home.dart';
 import 'package:delgo/data/home_lists/popular_promotions_list.dart';
 import 'package:delgo/data/home_lists/restaurant_list.dart';
 import 'package:delgo/data/home_lists/traditional_food_list.dart';
+import 'package:delgo/features/home/blocs/category_blocs/category_bloc.dart';
 import 'package:delgo/features/home/page/category_detail_page.dart';
 import 'package:delgo/features/home/page/test_ex.dart';
 import 'package:delgo/features/home/widgets/home_widgets/category_circle_widget.dart';
@@ -16,6 +17,7 @@ import 'package:delgo/features/home/widgets/home_widgets/section_title_widget.da
 import 'package:delgo/features/home/widgets/home_widgets/traditional_food_card.dart';
 import 'package:flutter/material.dart';
 import 'package:delgo/features/home/page/category_detail_page_big_all.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -133,6 +135,27 @@ class _HomePageState extends State<HomePage> {
                 },
               ),
             ),
+
+            // apidan
+            BlocBuilder<CategoryBloc, CategoryState>(
+              builder: (context, state) {
+                return state.when(
+                  initial: () => const Center(child: Text("Boshlash uchun yuklash tugmasini bosing")),
+                  loading: () => const Center(child: CircularProgressIndicator()),
+                  loaded: (categories) => ListView.builder(
+                    itemCount: categories.length,
+                    itemBuilder: (context, index) {
+                      final category = categories[index];
+                      return ListTile(
+                        title: Text(category.name),
+                      );
+                    },
+                  ),
+                  error: (msg) => Center(child: Text(msg)),
+                );
+              },
+            ),
+
 
             SizedBox(height: 16),
             GridView.count(
